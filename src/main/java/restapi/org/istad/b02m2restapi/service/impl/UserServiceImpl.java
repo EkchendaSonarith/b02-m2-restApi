@@ -17,29 +17,14 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public List<User> getAll() {
-        return userRepository.selectAll();
+        // SELECT * FROM m2_users;
+        return userRepository.findAll();
     }
 
     @Override
     public User getById(UUID id) {
-        return userRepository.selectById(id)
-                .orElseThrow(() -> new RuntimeException("User not found with id: " + id));
+        return userRepository.findById(id)
+                .orElse(null);
     }
 
-    @Override
-    public User create(User user) {
-        // Generate a new UUID
-        user.setId(UUID.randomUUID());
-        user.setIsActive(true);
-        userRepository.insert(user);
-        return user;
-    }
-
-    @Override
-    public void delete(UUID id) {
-        boolean removed = userRepository.delete(id);
-        if (!removed) {
-            throw new RuntimeException("User not found or could not be deleted with id: " + id);
-        }
-    }
 }
